@@ -1,0 +1,141 @@
+spawn-at-startup "swaybg" "-i" "/home/soeren/Pictures/nordic-mountain-wallpaper.jpg" "-m" "fill"
+spawn-at-startup "copyq"
+spawn-at-startup "swayidle" "-w"
+input {
+    keyboard {
+        xkb {
+            layout "de"
+        }
+    }
+
+    touchpad {
+    tap
+    natural-scroll
+    click-method "clickfinger"
+    dwt
+  }
+}
+
+layout {
+    gaps 8
+
+    center-focused-column "never"
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        width 2
+        active-color "#88c0d0"
+        inactive-color "#434c5e"
+    }
+}
+
+prefer-no-csd
+
+binds {
+    Mod+Return { spawn "foot"; }
+    Mod+D { spawn "fuzzel"; }
+
+    Mod+Q { close-window; }
+
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+L { move-column-right; }
+
+    Mod+F { maximize-column; }
+    Mod+Space { toggle-window-floating; }
+
+    Mod+Shift+E { quit; }
+    
+    // Helligkeit
+    XF86MonBrightnessUp {
+    spawn "brightnessctl" "set" "+5%";
+    }
+
+    XF86MonBrightnessDown {
+    spawn "brightnessctl" "set" "5%-";
+    }
+
+    // Lautstärke
+    XF86AudioRaiseVolume {
+    spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+";
+    }
+
+    XF86AudioLowerVolume {
+    spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-";
+    }
+
+    XF86AudioMute {
+    spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle";
+    }
+
+    XF86AudioMicMute {
+    spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle";
+    }
+        // Workspaces wechseln
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+
+    // Fenster auf andere Workspaces verschieben
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+
+    // Zwischen letztem und aktuellem Workspace wechseln
+    Mod+Tab { focus-workspace-previous; }
+  
+    Mod+Shift+S { spawn "systemctl" "suspend"; }
+   
+    Mod+Ctrl+Shift+H { spawn "systemctl" "hibernate"; }
+ 
+    // Screenshots
+    Print { spawn "/home/soeren/.local/bin/screenshot-area"; }
+    Mod+Print { spawn "/home/soeren/.local/bin/screenshot-full"; }
+
+    //Zwischenablage History
+    Mod+V { spawn "copyq" "show"; }
+
+    // Entwicklungsworkflow
+    Mod+P { spawn "/home/soeren/.local/bin/project"; }
+
+    // Fenster innerhalb der Spalte verschieben
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+
+    // Fensterbreite anpassen
+    Mod+R { switch-preset-column-width; }
+    Mod+Ctrl+R { reset-window-height; }
+
+}
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 160
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 140
+        curve "ease-out-quad"
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+}

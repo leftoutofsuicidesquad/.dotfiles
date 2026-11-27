@@ -1,0 +1,104 @@
+
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 8,
+
+  "modules-left": [
+    "niri/workspaces"
+  ],
+
+  "modules-center": [
+    "niri/window"
+  ],
+
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "temperature",
+    "custom/mic-status",
+    "backlight",
+    "custom/power-profile",
+    "battery",
+    "clock"
+  ],
+
+  "niri/workspaces": {
+    "format": "{name}",
+    "disable-scroll": false
+  },
+
+  "niri/window": {
+    "format": "{}",
+    "max-length": 50
+  },
+
+  "network": {
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀 LAN",
+    "format-disconnected": "󰤭 Offline",
+    "tooltip": true
+  },
+
+  "pulseaudio": {
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰖁 Stumm",
+    "on-click": "pavucontrol"
+  },
+
+  "custom/mic-status": {
+    "exec": "~/.config/waybar/scripts/mic-status.sh",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "interval": 2,
+    "return-type": "json",
+    "tooltip": true
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "󰃟 {percent}%",
+    "tooltip": true,
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "custom/power-profile": {
+    "exec": "~/.config/waybar/scripts/power-profile.sh",
+    "on-click": "~/.config/waybar/scripts/power-profile.sh menu",
+    "interval": 10,
+    "return-type": "json",
+    "tooltip": true
+  },
+
+  "battery": {
+  "interval": 30,
+  "states": {
+    "warning": 30,
+    "critical": 15
+  },
+  "tooltip": true,
+  "tooltip-format": "Akku: {capacity}% · Noch {time}",
+  "format-time": "{H} h {M} min",
+  "smooth-power": true,
+  "format": "{icon} {capacity}%",
+  "format-charging": " {capacity}%",
+  "format-plugged": " {capacity}%",
+  "format-icons": [
+    "󰂎", "󰁺", "󰁻", "󰁼", "󰁽",
+    "󰁾", "󰁿", "󰂀", "󰂁", "󰂂"
+  ]
+},
+
+  "clock": {
+    "format": "󰥔 {:%H:%M}",
+    "tooltip-format": "{:%A, %d. %B %Y}"
+  }
+},
+
+"temperature": {
+  "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
+  "critical-threshold": 85,
+  "format": " {temperatureC}°C",
+  "tooltip": true
+}

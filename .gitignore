@@ -1,0 +1,13 @@
+# Persönliche und lokale NixOS-Konfiguration
+hardware-configuration.nix
+wireguard.nix
+wireguard.nix.backup
+
+# Emacs-Backups
+**/*.bak
+*~
+
+# Temporäre Dateien
+*.swp
+*.tmp
+.DS_Store
